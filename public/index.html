@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sentry playground</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        color: #1a1a1a;
+      }
+      body {
+        max-width: 40rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+      section {
+        margin-top: 1.5rem;
+      }
+      h2 {
+        font-size: 1rem;
+        margin-bottom: 0.5rem;
+      }
+      button {
+        margin: 0.35rem 0.35rem 0.35rem 0;
+        padding: 0.45rem 0.75rem;
+        cursor: pointer;
+      }
+      .hint {
+        color: #555;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Sentry integration playground</h1>
+    <p class="hint">
+      Client buttons throw in the browser (browser SDK). Server buttons call API
+      routes that error (Node SDK). Set <code>SENTRY_DSN</code> in <code>.env</code>.
+    </p>
+
+    <section>
+      <h2>Client</h2>
+      <button type="button" id="btn-client-throw">Throw Error</button>
+      <button type="button" id="btn-client-typeerror">TypeError</button>
+    </section>
+
+    <section>
+      <h2>Server</h2>
+      <button type="button" id="btn-server-sync">GET /api/throw-sync</button>
+      <button type="button" id="btn-server-async">GET /api/throw-async</button>
+    </section>
+
+    <script>
+      window.__SENTRY_DSN__ = __SENTRY_DSN_JSON__;
+      window.__SENTRY_ENV__ = __SENTRY_ENV_JSON__;
+    </script>
+    <script
+      src="__SENTRY_BROWSER_BUNDLE_URL__"
+      crossorigin="anonymous"
+    ></script>
+    <script src="/client.js"></script>
+  </body>
+</html>
