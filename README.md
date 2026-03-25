@@ -25,3 +25,4 @@ Optional: set `PORT` in `.env` to change the listen port (default `3000`).
 - `server.js` — Express app, API routes, templated `index.html` (injects DSN and browser bundle URL), `Sentry.setupExpressErrorHandler`.
 - `public/index.html`, `public/client.js` — UI and browser SDK init.
 # sentry-playground
+# sentry-playground
